@@ -2,7 +2,7 @@
 
 **How many copies must a fixed quantum readout process jointly to preserve local sensitivity without knowing the state's eigenbasis?**
 
-A source emits identical copies of an unknown state. Each run uses the same apparatus on a fixed coherent block and keeps its complete classical record. The guarantee is a constant fraction of the SLD quantum Fisher information in every regular parameter direction, uniformly over the unknown spectrum and support.
+A source emits identical copies of an unknown state. Each run uses the same apparatus on a fixed coherent block and keeps its complete classical record. The goal is to preserve a constant fraction of the SLD quantum Fisher information in every regular parameter direction. The attainable guarantee depends on rank and the block length.
 
 | State family | Fixed coherent block | Uniform information guarantee |
 |---|---:|---|
@@ -69,6 +69,16 @@ The fraction tends to zero when $`k\eta\to0`$ and to one when $`k\eta\to\infty`$
 
 The crossover depends on how often the block encounters the other weak eigenstate. Even if the dominant eigenvector is supplied, the unknown basis in the weak plane costs one weak arrival in each nonempty block at leading order. The resulting Poisson average sets the limiting information fraction.
 
+## Rank-three streaming readout
+
+For qutrit eigenvalues $`(1-\eta-p,\eta,p)`$ with $`0\lt p\le\eta\le1/16`$, the [streaming circuit](science/streaming-qutrit-readout.md) preserves a uniform positive fraction of the full eight-direction SLD Fisher matrix when $`k\ge8/\eta`$. It uses three active data qutrits and one control qubit. At most one encoded qutrit persists between completed pair tests.
+
+1. Randomly select and record one of three modes. Measure each input in a uniformly chosen qutrit mutually unbiased basis, or apply a SWAP test to each disjoint pair.
+2. In the pair modes, record every SWAP parity. Encode each antisymmetric output into one qutrit. In one mode measure that qutrit in a random basis. In the other mode SWAP-test successive encoded outputs in pairs and record their parity.
+3. Return every setting, flag and outcome. Charge all supplied copies, including those with symmetric or unmatched outcomes. Start each block with fresh workspace.
+
+The two-stage SWAP mode alone retains one quarter of the optimal scalar crossover curve in the separated limit. The fixed design measurements protect the other directions. Control and storage are ideal. A [reporting-error calculation](science/streaming-qutrit-readout.md#sensitivity-to-a-specified-reporting-error) quantifies how spurious antisymmetric reports can mask a rare population.
+
 ## Read the science
 
 | Question | Authoritative account |
@@ -79,6 +89,7 @@ The crossover depends on how often the block encounters the other weak eigenstat
 | Why does the converse cover every finite-block POVM? | [Finite-block obstruction](science/finite-block-obstruction.md) |
 | What information survives at fixed block size? | [Exact singular coefficient](science/singular-information.md) |
 | How fast must the coherent block grow? | [Exact rank-three crossover](science/copy-width-crossover.md) |
+| How can a growing block cover the entire qutrit tangent? | [Streaming circuit and full Fisher bound](science/streaming-qutrit-readout.md) |
 | What do block size, calibration and sensitivity mean operationally? | [Resource interpretation](science/interpretation.md) |
 | Which results and primitives are inherited? | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
 | How are the finite identities reproduced? | [Verification](verification/README.md) |
@@ -87,7 +98,7 @@ The [LLM reading guide](llms.txt) maps questions to these sources.
 
 ## Learn the argument
 
-The learning route uses Demkowicz-Dobrzański, Górecki and Guţă's [*Multi-parameter estimation beyond Quantum Fisher Information*](https://arxiv.org/abs/2001.11742v2) as its single educational anchor, shared with Calibrated Quantum Readout. Begin with the [source-to-project bridge](learning/ANCHOR.md), then follow the [30-milestone map](learning/MILESTONES.md): 10 background milestones and 20 narrative milestones. The [learning entrypoint](learning/README.md) gives focused routes through the construction, converse, growing-block theorem and fully counted comparison.
+The learning route uses Demkowicz-Dobrzański, Górecki and Guţă's [*Multi-parameter estimation beyond Quantum Fisher Information*](https://arxiv.org/abs/2001.11742v2) as its single educational anchor, shared with Calibrated Quantum Readout. Begin with the [source-to-project bridge](learning/ANCHOR.md), then follow the [30-milestone map](learning/MILESTONES.md): 10 background milestones and 20 narrative milestones. The [learning entrypoint](learning/README.md) gives focused routes through the construction, converse, growing-block theorem, streaming readout and fully counted comparison.
 
 ## Reproduce the checks
 
@@ -98,11 +109,11 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The checks validate tensor derivatives, finite design moments and small-system measurement information, exact Schur coefficients through independent algebraic and permutation formulas, continuous-Haar information through 35-digit Laplace integrals, and the three-row outcome probability and its derivative at growing block sizes. The Fisher limits and strict Haar comparison follow from the proofs.
+The checks validate tensor derivatives, finite design moments and small-system measurement information, exact Schur coefficients through independent algebraic and permutation formulas, continuous-Haar information through 35-digit Laplace integrals, the three-row outcome probabilities at growing block sizes, and the complete eight-direction Fisher matrix of the streaming readout. The Fisher limits and strict Haar comparison follow from the proofs.
 
 ## Scope
 
-The positive result concerns regular fixed-rank tangents and counts the full pair record. The converse constrains a fixed apparatus on independent coherent blocks. Learned calibration across blocks, persistent quantum memory, and global trace-distance reconstruction have different resources or losses. The growing-block guarantee concerns the single spectral direction $`p`$ with $`p/\eta\to0`$. Finite-$`p`$ optimality of the binary measurement and simultaneous recovery of the full rank-three Fisher matrix remain open.
+These guarantees compare local Fisher information in regular tangents. The scalar theorem gives the exact limiting optimum in its separated regime. The streaming theorem gives a uniform constant for the near-pure full-rank qutrit model. Within-block memory resets at each boundary. Learned cross-block calibration, globally valid finite-sample estimation and imperfect operations need their own analyses.
 
 ## Purpose and contact
 

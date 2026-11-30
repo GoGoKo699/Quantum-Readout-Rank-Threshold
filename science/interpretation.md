@@ -63,17 +63,17 @@ For example, when $`\eta=10^{-3}`$ and $`p`$ is much smaller, the limiting half-
 
 ## The coherent block is the constrained resource
 
-The positive protocol consumes two fresh input copies in every run. It uses one SWAP-test control ancilla and a random Clifford readout of the two registers. The number of retained classical bits includes the random setting, parity bit and measurement result. A rare branch is not treated as a free prepared input.
+The rank-two protocol consumes two fresh input copies in every run. It uses one SWAP-test control ancilla and a random Clifford readout of the two registers. The number of retained classical bits includes the random setting, parity bit and measurement result. A rare branch is not treated as a free prepared input.
 
 The converse permits every POVM on a fixed block: additional ancillas, randomized settings and adaptation inside the block cannot evade it. A finite schedule of different state-independent block measurements is likewise represented by a recorded randomized apparatus.
 
-Two resources lie outside this premise. First, previous blocks may be used to learn the eigenbasis and calibrate later measurements. The later detector then depends on information about the unknown basis. Second, a small quantum memory may remain coherent while interacting with many successive copies. Its final measurement can depend coherently on more than a fixed block of inputs. A bound on memory qubits is therefore not a bound on coherent block size. The relevant sensing comparison is discussed in [related work](../references/RELATED_WORK.md#why-the-objectives-and-limits-matter).
+Copies outside the current block can supply additional information through basis calibration or a memory that remains coherent across block boundaries. Within-block storage is part of the fixed-block model. The [streaming circuit](streaming-qutrit-readout.md) illustrates the distinction. One encoded qutrit can wait across many pair arrivals before it is compared. The total block consumes order inverse middle eigenvalue copies while the number of active qutrits stays constant. The unknown eigenbasis is never supplied. See the [related sensing comparison](../references/RELATED_WORK.md#why-the-objectives-and-limits-matter).
 
 No QRAM or classical-data amplitude loading is used in the positive construction. The source must supply actual copies of the state, and the specified coherent gates are ideal. Noise robustness is a separate question.
 
 ## Local sensitivity and statistical estimation
 
-For independent repetitions of a fixed block measurement, classical Fisher information adds. Thus the rank-two matrix bound persists under repetition. It controls every regular local parameter direction and every positive semidefinite weighting of the inverse information on an identifiable tangent space.
+For independent repetitions of a fixed block measurement, classical Fisher information adds. Thus the rank-two and rank-three matrix bounds persist under repetition. It controls every regular local parameter direction and every positive semidefinite weighting of the inverse information on an identifiable tangent space.
 
 This information statement does not by itself give a finite-sample globally valid estimator. Local unbiasedness, identifiability, the parameter domain, estimator construction and computational access to its likelihood still matter. A polynomial physical circuit does not imply polynomial classical inference for an arbitrary many-body model.
 
@@ -93,6 +93,6 @@ The [exact Haar pair apparatus](haar-pair-readout.md) gives a complementary comp
 
 ## What is established
 
-The positive result gives one finite, state-independent apparatus for all regular rank-two models, including an unknown support and arbitrary positive eigenvalue ratio. The negative result shows that no fixed finite block retains a positive fraction uniformly over rank-three qutrit spectra and eigenbases. The exact singular coefficient is attained at fixed width. In the hierarchy of two shrinking weak eigenvalues, the growing-block argument gives both the necessary width and a measurement attaining the limiting scalar fraction.
+The positive result gives one finite, state-independent apparatus for all regular rank-two models, including an unknown support and arbitrary positive eigenvalue ratio. The negative result shows that no fixed finite block retains a positive fraction uniformly over rank-three qutrit spectra and eigenbases. The exact singular coefficient is attained at fixed width. In the hierarchy of two shrinking weak eigenvalues, the growing-block argument gives the necessary width and a measurement attaining the limiting scalar fraction. The streaming circuit attains the same width order for a uniform constant on the full qutrit tangent.
 
-The rank promise and the fixed-apparatus premise remain part of this conclusion. The exact Haar comparison additionally addresses the opposing classically adaptive one-copy FI budget at rank two. Rank-changing boundary parametrizations, approximate-rank inputs, persistent coherent memory and finite-sample estimation require their own models. The classification identifies where bounded coherent processing alone can remove spectral conditioning from universal local readout.
+The rank promise and the fixed-apparatus premise remain part of this conclusion. The exact Haar comparison additionally addresses the opposing classically adaptive one-copy FI budget at rank two. Rank-changing boundary parametrizations, indefinite cross-block memory, circuit noise and finite-sample estimation require their own analyses. The classification identifies where bounded coherent processing alone can remove spectral conditioning from universal local readout.

@@ -2,6 +2,8 @@
 
 The result concerns a state-independent readout that preserves a constant fraction of every regular local SLD-Fisher direction at rank two, together with an obstruction for every fixed finite eigenbasis-blind block at rank three. The [two-copy construction](../science/two-copy-readout.md) gives $`I_{\rm pair}\succeq J_{\rm pair}/12`$ using SWAP and finite projective 3-design readout in both branches. The [converse](../science/finite-block-obstruction.md) specifies the outcome spaces, spectral information available to the apparatus, and order of limits. The comparisons below distinguish local information from global reconstruction loss and coherent block size from working-memory size.
 
+The [streaming result](../science/streaming-qutrit-readout.md) also preserves all local Fisher directions on a nearly pure rank-three qutrit when the block is sufficiently long. It combines two-stage parity flags with fixed qutrit designs and uses constant active workspace.
+
 ## Matched comparison
 
 | Prior result | State family and objective | Measurement resource and dependence | Relation to the present result |
@@ -12,6 +14,8 @@ The result concerns a state-independent readout that preserves a constant fracti
 | [NZ26](#nz26), Theorems 1.1–1.2 and Proposition 4.2 | Minimax trace-norm tomography of rank-at-most-$`r`$ states | At most $`t`$ jointly measured copies per round; nonadaptive upper and adaptive lower bounds | Optimal sample complexity $`\Theta[(dr/\varepsilon^2)\max\{1,r/\sqrt t\}]`$ is compatible with a failure of uniform local Fisher recovery. Their Fisher lower-bound family has uniform spectrum and moving support. |
 | [ZWY07](#zwy07), Sec. III; [OW15](#ow15), Proposition 6.1 | Semi-unambiguous rank certification and optimal one-sided rank testing | Schur sectors with more rows than the null rank | Supplies the rank-certificate structure. The present converse reduces arbitrary-POVM singular Fisher information to these sectors. |
 | [GardnerEtAl26](#gardneretal26), Proposition 2 and Table I | Weak incoherent-signal testing with unknown low-rank background | Global Schur sampling or persistent coherent memory | A related sensing motivation. Small working memory does not imply a bounded coherent block. |
+| [BBCGLM26](#bbcglm26), Algorithm 2, Theorem 5 and Remark 6 | Prepare the antisymmetric state of an unknown mixed state's support | Streaming growth of one antisymmetric block with controlled SWAPs and $`O(r\log d)`$ qubits | Implies the same one-sided rank-testing order for qutrits. The present complete-record Fisher law uses two independently heralded wedge states and a separate design readout. |
+| [BJPM26](#bjpm26), Algorithms 1–2 | Unitary Schur sampling of permutation-invariant qudit inputs | Random pairwise SWAP tests grow antisymmetric subsystems and retain the Schur representation state | Shares the symmetry primitive. The two-stage comparison estimates local populations without constructing the Young diagram. |
 
 ## What is inherited
 
@@ -39,7 +43,15 @@ For the qutrit spectrum $`(1-\eta-p,\eta,p)`$, the [growing-block result](../sci
 
 [Gardner et al.](#gardneretal26), Proposition 2, optimize the testing errors of invariant composite hypotheses. Averaging the testing effect over orientations preserves its inference task. Local Fisher information can change when the orientation label of a randomized apparatus is discarded. The present converse retains full records and bounds arbitrary POVMs through a fixed-number weak-qubit information bound before averaging over Poisson arrivals.
 
-[Pelecanos, Spilecki and Wright](#psw25), Theorem 8.1, give a sufficient width governed by the smallest positive eigenvalue for a locally unbiased multiparameter covariance guarantee. Here $`p`$ sets the divergent quantum information, while $`\eta`$ sets the coherent width for retaining a specified fraction in this one direction. The multiparameter guarantee, global risk and the regime of comparable weak eigenvalues remain distinct questions.
+[Pelecanos, Spilecki and Wright](#psw25), Theorem 8.1, give a sufficient width governed by the smallest positive eigenvalue for a locally unbiased multiparameter covariance guarantee. Here $`p`$ sets the divergent quantum information, while $`\eta`$ sets the coherent width for retaining a specified fraction in this one direction. The [streaming construction](../science/streaming-qutrit-readout.md) gives a constant full-matrix fraction at width of order $`1/\eta`$ even when the weak eigenvalues are comparable. The Keyl covariance bound addresses a stronger near-factor-two target and a broader state model.
+
+### Streaming antisymmetry and the complete Fisher record
+
+[BBCGLM26](#bbcglm26) grows one antisymmetric block by testing its extension with a fresh copy. The failure branch keeps the existing block antisymmetric. Their Algorithm 2 reaches a size-three antisymmetric register with exponential confidence at copy cost of order the reciprocal smallest qutrit eigenvalue, and Remark 6 rules out reaching size three from rank-two inputs. This directly implies the one-sided fixed-rank test also seen in the two-stage parity construction. [BJPM26](#bjpm26) use pairwise SWAPs to implement general qudit unitary Schur sampling.
+
+The streaming readout here uses disjoint first-stage pairs, encodes each negative branch, and compares successive encoded states. The independent first-stage flags and the conditional second-stage law yield an exact Fisher chain rule. A qutrit projective 2-design, realized with four mutually unbiased bases [WF89](#wf89), supplies the other local directions. The resulting matrix inequality and the quarter-sized scalar crossover for the comparison mode are the local-information claims.
+
+The [dark-direction receiver](https://github.com/GoGoKo699/Quantum-Dark-Direction-Receiver/tree/e11e9b9dd0fc3cc134390eeacb2674115485b92f) also uses qutrit pair symmetry for the equal-population rank-two model. Its global loss assesses an absent ray. The present full-rank tangent treats that ray's rare population as a local parameter and controls the full Fisher matrix.
 
 ## Why the objectives and limits matter
 
@@ -51,7 +63,7 @@ For the qutrit spectrum $`(1-\eta-p,\eta,p)`$, the [growing-block result](../sci
 
 ## Contribution and priority boundary
 
-The contribution is the rank-two/rank-three boundary for uniform local information recovery, the [exact rank-three coherent-width crossover](../science/copy-width-crossover.md) for the separated rare-eigenvalue direction, and the [exact Haar pair comparison](../science/haar-pair-readout.md) at a shrinking rank-two qutrit eigenvalue. The symmetry measurements, designs, and rank certificates are inherited. The claim is neither exact Fisher symmetry nor optimality of the finite-design constant. The matched comparisons support these specific additions; they are not an exhaustive certification of publication priority.
+The contribution is the rank-two/rank-three boundary for uniform local information recovery, the [exact rank-three coherent-width crossover](../science/copy-width-crossover.md) for the separated rare-eigenvalue direction, the [exact Haar pair comparison](../science/haar-pair-readout.md) at a shrinking rank-two qutrit eigenvalue, and the [streaming full-tangent guarantee](../science/streaming-qutrit-readout.md). The symmetry measurements, designs, and rank certificates are inherited. The claim is neither exact Fisher symmetry nor optimality of the finite-design constant. The matched comparisons support these specific additions; they are not an exhaustive certification of publication priority.
 
 ## Calibration and the exact Haar comparison
 
@@ -108,6 +120,18 @@ James W. Gardner, Federico Belliardo, Gideon Lee, Tuvia Gefen, and Liang Jiang, 
 ### BNG00
 
 Ole E. Barndorff-Nielsen and Richard D. Gill, **Fisher information in quantum statistics**, *Journal of Physics A* **33**, 4481–4490 (2000). [Published article](https://doi.org/10.1088/0305-4470/33/24/306); [arXiv:quant-ph/9808009v4](https://arxiv.org/abs/quant-ph/9808009v4); [full text](https://arxiv.org/html/quant-ph/9808009v4). Relevant: Sections 2–4, especially two-stage adaptive attainability at a fixed statistical model.
+
+### BBCGLM26
+
+Adam Bene Watts, John Bostanci, Matthias C. Caro, Daniel Grier, Sihan Liu and Gaurav Mahajan, **Anti-symmetrization is cheap and useful**, arXiv:2610.06737v1 (2026). [Full text](https://arxiv.org/html/2610.06737v1). Relevant sections are §3, Algorithm 2, Theorem 5 and Remark 6.
+
+### BJPM26
+
+Shrigyan Brahmachari, David Jakab, Henry D. Pfister and Iman Marvian, **Unitary Schur Sampling of Qudits via Random SWAP Tests: Hunt for Antisymmetry**, arXiv:2610.02103v1 (2026). [Preprint](https://arxiv.org/abs/2610.02103v1). Relevant sections are the pairwise SWAP implementation and extraction of the largest antisymmetric subsystem.
+
+### WF89
+
+William K. Wootters and Brian D. Fields, **Optimal state-determination by mutually unbiased measurements**, *Annals of Physics* **191**, 363–381 (1989). [Published article](https://doi.org/10.1016/0003-4916(89)90322-9). The complete mutually unbiased family in dimension three supplies the fixed single-qutrit readout settings.
 
 ## Educational anchor
 

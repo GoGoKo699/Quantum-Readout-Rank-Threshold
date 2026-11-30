@@ -26,6 +26,7 @@ def main() -> None:
     for relative in ("experiments/verify_readout.py", "experiments/check_schur.py", "verification/verify_haar_pair.py"):
         run_check(relative)
     copy_width = json.loads(run_check("verification/verify_copy_width.py"))
+    streaming = json.loads(run_check("verification/verify_streaming_readout.py"))
     readout = json.loads((ROOT / "experiments/results/readout.json").read_text())
     schur = json.loads((ROOT / "experiments/results/schur.json").read_text())
     haar = json.loads((ROOT / "experiments/results/haar_pair.json").read_text())
@@ -44,6 +45,10 @@ def main() -> None:
         "copy_width_weak_qubit_cases": copy_width["weak_qubit_cases"],
         "copy_width_exact_flag_cases": copy_width["exact_flag_cases"],
         "copy_width_crossover_examples": len(copy_width["crossover_examples"]),
+        "streaming_status": streaming["status"],
+        "streaming_exact_transcripts": streaming["exact_transcript_cases"],
+        "streaming_full_fisher_cases": streaming["full_fisher_cases"],
+        "streaming_crossover_examples": len(streaming["crossover_examples"]),
     }, indent=2))
 
 
