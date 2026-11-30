@@ -1,8 +1,8 @@
 # Thirty milestones for quantum readout, rank and calibration
 
-The map follows one scientific question. How much local state sensitivity can a complete measurement record preserve when the eigenbasis is unknown? It covers the rank classification, the coherent block width needed at rank three, and the comparison between learned single-copy calibration and a fixed two-copy apparatus.
+The map follows one scientific question. How much local state sensitivity can a complete measurement record preserve when the eigenbasis is unknown? It covers the rank classification, the coherent block width and streaming construction at rank three, and the comparison between learned single-copy calibration and a fixed two-copy apparatus.
 
-**M01–M10 are background/preliminaries.** They connect individual states, tangents, records and information metrics into the complete experiment. **M11–M30 are narrative/innovation.** They develop the rank-two construction, rank-three obstruction and width law, and exact Haar comparison.
+**M01–M10 are background/preliminaries.** They connect individual states, tangents, records and information metrics into the complete experiment. **M11–M30 are narrative/innovation.** They develop the rank-two construction, rank-three obstruction and width law, streaming receiver, and exact Haar comparison.
 
 The single educational anchor is **DDG20**, Demkowicz-Dobrzański, Górecki and Guţă, [*Multi-parameter estimation beyond quantum Fisher information*, arXiv:2001.11742v2](https://arxiv.org/html/2001.11742v2). Section references identify that version. The [anchor bridge](ANCHOR.md) maps its notation and explains the additional project-specific arguments. DDG20 supplies statistical foundations; the scientific pages supply design, wedge, Schur and exact-Haar proofs with their research attribution.
 
@@ -258,7 +258,7 @@ The single educational anchor is **DDG20**, Demkowicz-Dobrzański, Górecki and 
 
 **Dependencies and story role.** Uses M04–M08 and M17–M20. It turns the fixed-block obstruction into a width law in the hierarchy $`p/\eta\to0`$.
 
-**Conceptual connection.** The minimum width for half the scalar QFI scales as $`1.593624260\ldots/\eta`$. The next milestones study the charged calibration record in rank two.
+**Conceptual connection.** The minimum width for half the scalar QFI scales as $`1.593624260\ldots/\eta`$. M29 uses the resulting width order to protect all rank-three directions. The intervening milestones study the charged calibration record in rank two.
 
 **Source pointers.** DDG20 Sections 2.1 and 2.10–2.11; [worked block width](ANCHOR.md#worked-example-of-the-rank-three-block-width); [growing-width converse](../science/copy-width-crossover.md).
 
@@ -348,24 +348,24 @@ The single educational anchor is **DDG20**, Demkowicz-Dobrzański, Górecki and 
 
 ### M29: What the operational conclusion permits
 
-**Central question.** How far can an information separation be turned into an estimation claim?
+**Central question.** How can a growing qutrit block protect all local directions with one retained encoded qutrit?
 
-**Understanding target.** The Haar comparison counts all inputs and the full seven-dimensional local tangent. The rank-three iterated and simultaneous limits both concern one spectral direction and a fixed apparatus at each width. Finite-sample risk, classical estimation complexity, finite control errors, compound basis errors and global loss require further analysis.
+**Understanding target.** A first antisymmetric flag has probability $`\tau=a\eta+ap+\eta p`$. A second antisymmetric flag comparing two encoded outputs has probability $`\omega=a\eta p/\tau^2`$ conditional on the first flags. The Fisher chain rule counts the first flags and weights the second score by the expected number of comparisons. The invariant spectral gradients control both populations when the weak eigenvalues separate. A design measurement of the unnormalized wedge covers weak-plane coherence and comparable populations, and direct design readout controls strong-plane coherences.
 
-**Dependencies and story role.** Uses M06–M10, M21 and M23–M28. It relates the proved results to the statistical tasks that motivate them.
+**Dependencies and story role.** Uses M06–M08, M12–M14 and M21. The scalar width lower bound identifies the scale. This construction gives a full Fisher matrix at that scale.
 
-**Conceptual connection.** Keeping local information, geometric calibration and attainable risk distinct preserves the useful consequence without inventing a stronger one.
+**Conceptual connection.** The apparatus has constant active quantum workspace even though the required coherent copy count grows. It resets between blocks and keeps all flags. A spurious second-stage negative rate can suppress the rare-population score.
 
-**Source pointers.** DDG20 Sections 2.7, 2.11, 4.5 and 4.6.3; [interpretation](../science/interpretation.md); [verification](../verification/README.md).
+**Source pointers.** DDG20 Sections 2.1, 2.7 and 2.10; [nested parity example](ANCHOR.md#worked-example-of-two-successive-parity-tests); [streaming proof](../science/streaming-qutrit-readout.md).
 
 ### M30: The complete readout story
 
 **Central question.** How do rank, calibration and coherent processing jointly determine the supported result?
 
-**Understanding target.** Pure-state sensitivity has an established one-copy baseline. The rank-two conditional-purity mechanism yields a uniform two-copy guarantee. Rank three defeats any fixed width uniformly, and its rare-eigenvalue direction follows the quantitative width law near the boundary. The exact Haar comparison gives a separate rank-two separation from adaptive one-copy readout with all inputs counted.
+**Understanding target.** Pure-state sensitivity has an established one-copy baseline. The rank-two conditional-purity mechanism yields a uniform two-copy guarantee. Rank three defeats any fixed width uniformly, and its rare-eigenvalue direction follows the quantitative width law near the boundary. The streaming construction extends the width order to all eight qutrit directions with constant quantum workspace. The exact Haar comparison gives a separate rank-two separation from adaptive one-copy readout with all inputs counted.
 
 **Dependencies and story role.** Uses the entire narrative phase. This final synthesis connects the local objects to the global scientific contribution.
 
-**Conceptual connection.** One can now choose the correct theorem for a declared experiment and identify which missing resource or statistical premise blocks a stronger inference.
+**Conceptual connection.** One can choose the correct theorem for a declared experiment. Local information, geometrical calibration and finite-sample risk use different statistical criteria. Physically realistic control and storage models require their own guarantees.
 
 **Source pointers.** DDG20 Sections 2.10–2.11 and 4.5; [model](../science/model.md); [width law](../science/copy-width-crossover.md); [Haar proof](../science/haar-pair-readout.md); [related work](../references/RELATED_WORK.md).

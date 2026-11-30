@@ -1,6 +1,6 @@
 # Reproduce the scientific checks
 
-The analytical results are proved in the [two-copy readout](../science/two-copy-readout.md), [exact Haar comparison](../science/haar-pair-readout.md), [finite-block obstruction](../science/finite-block-obstruction.md), [singular coefficient](../science/singular-information.md) and [copy-width crossover](../science/copy-width-crossover.md) accounts. The checks below target their tensor identities, normalization factors, design moments, branch integrals and finite coefficient calculations.
+The analytical results are proved in the [two-copy readout](../science/two-copy-readout.md), [exact Haar comparison](../science/haar-pair-readout.md), [finite-block obstruction](../science/finite-block-obstruction.md), [singular coefficient](../science/singular-information.md) [copy-width crossover](../science/copy-width-crossover.md) and [streaming readout](../science/streaming-qutrit-readout.md) accounts. The checks below target their tensor identities, normalization factors, design moments, branch integrals and finite coefficient calculations.
 
 ## Run
 
@@ -11,7 +11,7 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The runner executes all four scripts and fails if any check fails. It rewrites the three recorded JSON result files and includes the copy-width results in its terminal summary. Floating-point diagnostics can vary slightly between numerical-library implementations. The scripts state the tolerances they use to check the identities and bounds.
+The runner executes all five scripts and fails if any check fails. It rewrites the three recorded JSON result files and includes the copy-width and streaming results in its terminal summary. Floating-point diagnostics can vary slightly between numerical-library implementations. The scripts state the tolerances they use to check the identities and bounds.
 
 Each script can also be run independently:
 
@@ -20,6 +20,7 @@ python3 experiments/verify_readout.py
 python3 experiments/check_schur.py
 python3 verification/verify_haar_pair.py
 python3 verification/verify_copy_width.py
+python3 verification/verify_streaming_readout.py
 ```
 
 ## Two-copy readout
@@ -50,6 +51,12 @@ The [recorded result](../experiments/results/schur.json) contains 30 Schur cases
 The script checks the weak-qubit singular coefficient by counting the one-rare-letter weight outside the symmetric sector. A separate one-qubit Haar calculation checks that a regular readout can have positive Fisher information at positive rare population, with vanishing scaled information toward the pure boundary. Exact binomial sums check the count information, the weak-qubit chain-rule prefactor and the number of arrivals after the first one. A numerical Poisson sum recovers the limiting fraction.
 
 The recurrence evaluates the binary receiver on 1,000 and 10,000 copies at five values of $`k\eta`$ from $`0.01`$ to $`100`$. For 10,000 copies and $`k\eta=1`$, its fraction is about $`0.367798`$, approaching the limiting value $`0.367879`$. The standalone command prints the finite examples and their limiting values as JSON.
+
+## Streaming qutrit readout
+
+[verify_streaming_readout.py](verify_streaming_readout.py) enumerates both stages of the flag transcript in 12 rational cases. It checks the covariance of the full score against the conditional-chain formula, the population Jacobian and normalization. It also verifies the antisymmetric projection and all four qutrit bases against the projective second moment.
+
+The numerical check projects the raw two-qutrit state and all eight tangent matrices, evaluates the finite design on the resulting wedge, and adds the flag and direct-design scores. It compares all generalized eigenvalues with the SLD matrix at 240 parameter and basis choices, including the comparable-population region and a repeated weak eigenvalue. The minimum sampled normalized fraction is about 0.04389. The analytic theorem gives a conservative uniform lower bound. The sampled minimum is an apparatus diagnostic. Seven width examples check the exact two-stage scalar probability law against the predicted quarter of the scalar crossover.
 
 ## What the checks establish
 

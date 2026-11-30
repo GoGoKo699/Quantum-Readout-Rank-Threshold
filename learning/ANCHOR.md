@@ -129,8 +129,20 @@ The upper bound grants the receiver the dominant ray and the weak-copy flags. Th
 
 For half of the scalar QFI, the positive solution of $`1-e^{-a}=a/2`$ is $`a=1.593624260\ldots`$, giving a leading block width of $`1.593624260\ldots/\eta`$. Here $`p`$ sets the diverging QFI, while $`\eta`$ sets the width. This example uses the rare-eigenvalue tangent and the hierarchy $`p/\eta\to0`$.
 
+## Worked example of two successive parity tests
+
+Take the qutrit spectrum $`a=1-\eta-p`$, $`\eta=0.05`$, $`p=0.005`$. After testing the SWAP parity of a pair, the probability of an antisymmetric outcome is $`\tau=a\eta+ap+\eta p=0.052225`$. Given that outcome, the new qutrit has normalized weights proportional to $`a\eta,ap,\eta p`$. If two such outputs are available, compare them with a second SWAP test. The probability of an antisymmetric second outcome is
+
+```math
+\omega=\frac{a\eta p}{\tau^2}\simeq0.0866.
+```
+
+A block of 160 raw copies supplies 80 first-stage flags. There are about 4.18 negative flags in expectation. Pairing successive negatives supplies about 1.84 second-stage comparisons in expectation. The flags themselves contribute information from the gradient of $`\tau`$. The second comparisons contribute information from the distinct gradient of $`\omega`$, weighted by the expected number of comparisons. This is the chain rule for the complete record, including blocks with one or zero first-stage negatives.
+
+The two probabilities depend only on the eigenvalues. The [streaming proof](../science/streaming-qutrit-readout.md) then uses fixed-basis measurements of raw and antisymmetric outputs to cover coherence directions. The full guarantee follows from the smallest normalized Fisher eigenvalue, using the matrix comparison of [DDG20 Section 2.7](https://arxiv.org/html/2001.11742v2#S2.SS7). Only one encoded qutrit waits from one first-stage negative to the next, though the score uses the entire 160-copy block.
+
 ## Where the anchor ends and the project begins
 
 DDG20 supplies scores, SLD bounds, nuisance handling, multiple-copy comparisons and a careful account of asymptotic applicability. Its Section 4.6.3 treats general finite-dimensional QLAN under full-rank assumptions; it does not establish a moving-support rank-deficient pilot result or uniformity as an occupied eigenvalue shrinks.
 
-The project supplies the exact-rank conventions, finite-design bound, rank-two wedge mechanism, arbitrary-POVM rank-three obstruction, exact singular coefficient, coherent-width law and continuous-Haar pair comparison. Primary research attribution is in [Related work](../references/RELATED_WORK.md). The [milestones](MILESTONES.md) connect these FI guarantees to the distinct question of estimator attainability.
+The project supplies the exact-rank conventions, finite-design bound, rank-two wedge mechanism, arbitrary-POVM rank-three obstruction, exact singular coefficient, coherent-width law, streaming full-tangent construction and continuous-Haar pair comparison. Primary research attribution is in [Related work](../references/RELATED_WORK.md). The [milestones](MILESTONES.md) connect these FI guarantees to the distinct question of estimator attainability.

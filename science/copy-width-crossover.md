@@ -32,7 +32,7 @@ R_k(\eta,p)\longrightarrow g(a),
 
 At finite positive $`a`$, one bit from weak Schur sampling attains the limit. In the large-width regime, the readout can attain the endpoint using separate Schur measurements on subblocks. Every copy used by the subblock measurements counts toward the denominator.
 
-The curve is strictly increasing on the positive half-line. For a target fraction $`c\in(0,1)`$, the transition occurs at $`k\eta=g^{-1}(c)`$. For example, $`g^{-1}(1/2)\simeq1.5936`$. Near the endpoints, $`g(a)=a/2+O(a^2)`$ as $`a\downarrow0`$ and $`1-g(a)\sim1/a`$ as $`a\to\infty`$. These statements concern the limiting scalar information fraction. Finite-sample risk and simultaneous protection of the full rank-three tangent require separate analyses.
+The curve is strictly increasing on the positive half-line. For a target fraction $`c\in(0,1)`$, the transition occurs at $`k\eta=g^{-1}(c)`$. For example, $`g^{-1}(1/2)\simeq1.5936`$. Near the endpoints, $`g(a)=a/2+O(a^2)`$ as $`a\downarrow0`$ and $`1-g(a)\sim1/a`$ as $`a\to\infty`$. These statements concern the limiting scalar information fraction. The [streaming construction](streaming-qutrit-readout.md) addresses simultaneous protection of the full rank-three tangent at this width order. Finite-sample risk is a separate statistical question.
 
 ## 1. Achievability at finite positive width
 

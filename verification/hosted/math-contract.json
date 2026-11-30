@@ -116,6 +116,59 @@
         "E[(Z\u22121)+]",
         "a\u22121+e\u2212a"
       ]
+    },
+    {
+      "path": "README.md",
+      "index": 27,
+      "source_sha256": "22415d6cce07181bcb6d97c651123e848c528129f3362c2687b98d9ee1ca106e",
+      "required_text": [
+        "0<p\u2264\u03b7\u22641/16"
+      ]
+    },
+    {
+      "path": "README.md",
+      "index": 28,
+      "source_sha256": "2df7f7422da8866ba5ce609fb2fe7bdbd359ddb4753923a57219965805b29f80",
+      "required_text": [
+        "k\u22658/\u03b7"
+      ]
+    },
+    {
+      "path": "science/streaming-qutrit-readout.md",
+      "index": 5,
+      "source_sha256": "04310104b4aaf71029809b4c0d8d1b41acb4363823770ad60741eb048203cfac",
+      "required_text": [
+        "Istream",
+        "\u2ab0",
+        "kJ\u03c1"
+      ]
+    },
+    {
+      "path": "science/streaming-qutrit-readout.md",
+      "index": 25,
+      "source_sha256": "39e95ef2323a35f7e50232d46df589c16ea89dc8300dac66cbf1b11d39b936fb",
+      "required_text": [
+        "\u03c9",
+        "a\u03b7p",
+        "\u03c42"
+      ]
+    },
+    {
+      "path": "science/streaming-qutrit-readout.md",
+      "index": 41,
+      "source_sha256": "42717d01c347d6c2bb6a4fe75b6d90d3fd35e2d6f5107c4bbc1df0b124432644",
+      "required_text": [
+        "detD",
+        "(\u03b7\u2212p)(a\u2212\u03b7)(a\u2212p)"
+      ]
+    },
+    {
+      "path": "science/streaming-qutrit-readout.md",
+      "index": 107,
+      "source_sha256": "71f9cb9cec493ef5b183f676029129a9d5e5649ec5215795f56bff8c0fb3bd44",
+      "required_text": [
+        "14g(s)"
+      ]
     }
   ]
 }

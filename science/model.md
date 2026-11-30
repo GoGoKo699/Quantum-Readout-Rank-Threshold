@@ -68,7 +68,7 @@ I_M(\rho;A)\ge c\,kJ_\rho(A)
 
 for all states and regular tangents in the stated class, where $`c\gt 0`$ does not depend on the unknown spectrum, eigenbasis or tangent. A directional inequality for every real $`u`$ is equivalent to the matrix inequality $`I_M\succeq ckJ`$. This simultaneous matrix comparison is stronger than optimizing a measurement separately for one specified parameter direction.
 
-The constructive apparatus depends only on the known Hilbert-space dimension. The converse allows more: its POVM may be chosen using the exact nominal spectrum. That choice is held fixed when the local statistical derivative is taken. Differentiating the apparatus itself would describe a different experiment.
+The rank-two apparatus depends only on the known Hilbert-space dimension. The rank-three streaming apparatus uses the known qutrit dimension and a fixed block length. The converse allows more: its POVM may be chosen using the exact nominal spectrum. That choice is held fixed when the local statistical derivative is taken. Differentiating the apparatus itself would describe a different experiment.
 
 ## 3. The rank-two construction
 
@@ -164,6 +164,17 @@ g(a)=1-\frac{1-e^{-a}}a\quad(0\lt a\lt\infty),
 
 Both the nominal-parameter allowance and the full-record convention remain in force. At finite positive $`a`$, a binary three-row Schur measurement attains the limit. The converse allows every block POVM. Its proof bounds the information at each fixed number of weak-plane arrivals before taking the Poisson limit. The [complete proof](copy-width-crossover.md) gives the uniform estimate needed for the simultaneous limit, the endpoint arguments, and the block-width requirement for any target fraction in $`(0,1)`$.
 
+### Streaming for the full qutrit tangent
+
+**Theorem 4.** Let $`0\lt p\le\eta\le1/16`$ be the two small eigenvalues of a qutrit, and fix $`k\ge8/\eta`$. A state-independent apparatus satisfies
+
+```math
+I_{\mathrm{stream}}\succeq c_*kJ_\rho,
+\qquad c_*=\frac{(7/8)^2}{6\cdot168^2},
+```
+
+on the full eight-dimensional tangent. The same apparatus works throughout the allowed spectral domain at its fixed $`k`$. It uses at most one encoded qutrit between completed pair tests. The [streaming proof](streaming-qutrit-readout.md) derives the successive parity probabilities, controls the entire tangent, and shows that the comparison mode alone approaches $`g(s)/4`$ in the rare direction when $`k\eta\to s\in(0,\infty)`$ and $`p/\eta\to0`$.
+
 ## 7. Classification and provenance
 
 | Promised family | Minimum fixed coherent block | Uniform local SLD-Fisher fraction |
@@ -174,8 +185,8 @@ Both the nominal-parameter allowance and the full-record convention remain in fo
 
 One-copy impossibility for rank-two models follows already from the unknown-basis qubit family approaching a pure state, as shown in the [converse account](finite-block-obstruction.md). Thus two is necessary as well as sufficient for the stated universal task. The pure-state 3-design result and exact collective qubit readout are established antecedents [ZC26, ZH18](../references/RELATED_WORK.md).
 
-The classification concerns unknown moving rank-two supports and arbitrary fixed blocks at rank three. The growing-block result gives a sharp width law for the rare-eigenvalue direction in the stated rank-three hierarchy. SWAP sectors, Clifford designs and Schur rank certificates are standard ingredients. The [related-work account](../references/RELATED_WORK.md) states the inherited results and compares matching assumptions and losses.
+The classification concerns unknown moving rank-two supports and arbitrary fixed blocks at rank three. The growing-block result gives a sharp width law for the rare-eigenvalue direction in the stated rank-three hierarchy. The streaming construction attains the width order for the full tangent with constant workspace. SWAP sectors, Clifford designs and Schur rank certificates are standard ingredients. The [related-work account](../references/RELATED_WORK.md) states the inherited results and compares matching assumptions and losses.
 
 ## 8. Reading route
 
-Read [two-copy readout](two-copy-readout.md) for the construction, [finite-block obstruction](finite-block-obstruction.md) for the converse, and [singular information](singular-information.md) for the exact fixed-width coefficient. The [growing-block crossover](copy-width-crossover.md) determines how many copies per block retain a chosen share of the rare-eigenvalue information. The [resource interpretation](interpretation.md) connects these statements to calibration, repeated experiments and other estimation objectives. [Verification](../verification/README.md) gives the executed finite checks and their analytical limits.
+Read [two-copy readout](two-copy-readout.md) for the construction, [finite-block obstruction](finite-block-obstruction.md) for the converse, and [singular information](singular-information.md) for the exact fixed-width coefficient. The [growing-block crossover](copy-width-crossover.md) determines how many copies per block retain a chosen share of the rare-eigenvalue information. The [streaming construction](streaming-qutrit-readout.md) gives a full-tangent lower bound using that width order. The [resource interpretation](interpretation.md) connects these statements to calibration, repeated experiments and other estimation objectives. [Verification](../verification/README.md) gives the executed finite checks and their analytical limits.
