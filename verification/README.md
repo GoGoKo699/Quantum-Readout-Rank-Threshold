@@ -1,6 +1,6 @@
 # Reproduce the scientific checks
 
-The analytical results are proved in the [two-copy readout](../science/two-copy-readout.md), [exact Haar comparison](../science/haar-pair-readout.md), [finite-block obstruction](../science/finite-block-obstruction.md), [singular coefficient](../science/singular-information.md) [copy-width crossover](../science/copy-width-crossover.md) and [streaming readout](../science/streaming-qutrit-readout.md) accounts. The checks below target their tensor identities, normalization factors, design moments, branch integrals and finite coefficient calculations.
+The analytical results are proved in the [two-copy readout](../science/two-copy-readout.md), [exact Haar comparison](../science/haar-pair-readout.md), [finite-block obstruction](../science/finite-block-obstruction.md), [singular coefficient](../science/singular-information.md) [copy-width crossover](../science/copy-width-crossover.md) and [streaming readout](../science/streaming-qutrit-readout.md) accounts and the [fixed-rank extension](../science/multiple-weak-levels.md). The checks below target their tensor identities, normalization factors, design moments, branch integrals and finite coefficient calculations.
 
 ## Run
 
@@ -11,7 +11,7 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The runner executes all five scripts and fails if any check fails. It rewrites the three recorded JSON result files and includes the copy-width and streaming results in its terminal summary. Floating-point diagnostics can vary slightly between numerical-library implementations. The scripts state the tolerances they use to check the identities and bounds.
+The runner executes all six scripts and fails if any check fails. It rewrites the three recorded JSON result files and includes the copy-width, streaming and several-weak-level results in its terminal summary. Floating-point diagnostics can vary slightly between numerical-library implementations. The scripts state the tolerances they use to check the identities and bounds.
 
 Each script can also be run independently:
 
@@ -21,6 +21,7 @@ python3 experiments/check_schur.py
 python3 verification/verify_haar_pair.py
 python3 verification/verify_copy_width.py
 python3 verification/verify_streaming_readout.py
+python3 verification/verify_multiple_weak_levels.py
 ```
 
 ## Two-copy readout
@@ -57,6 +58,10 @@ The recurrence evaluates the binary receiver on 1,000 and 10,000 copies at five 
 [verify_streaming_readout.py](verify_streaming_readout.py) enumerates both stages of the flag transcript in 12 rational cases. It checks the covariance of the full score against the conditional-chain formula, the population Jacobian and normalization. It also verifies the antisymmetric projection and all four qutrit bases against the projective second moment.
 
 The numerical check projects the raw two-qutrit state and all eight tangent matrices, evaluates the finite design on the resulting wedge, and adds the flag and direct-design scores. It compares all generalized eigenvalues with the SLD matrix at 240 parameter and basis choices, including the comparable-population region and a repeated weak eigenvalue. The minimum sampled normalized fraction is about 0.04389. The analytic theorem gives a conservative uniform lower bound. The sampled minimum is an apparatus diagnostic. Seven width examples check the exact two-stage scalar probability law against the predicted quarter of the scalar crossover.
+
+## Several weak levels
+
+[verify_multiple_weak_levels.py](verify_multiple_weak_levels.py) uses exact rational arithmetic to compare Young-tableau insertion against a greedy subsequence recurrence in 24 cases at ranks three through five. It compares probabilities and derivatives at the rank-deficient boundary and at positive rare weight. Six growing-width cases compare the measured Fisher fraction with both a Poisson count average and an integrated exponential waiting-time formula. Three more checks cover a faster background level, a vanishing background rate and the wide-block endpoint.
 
 ## What the checks establish
 
