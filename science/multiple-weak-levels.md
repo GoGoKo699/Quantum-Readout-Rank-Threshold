@@ -62,11 +62,10 @@ Let an unknown-basis system of dimension $`d\ge2`$ have spectrum $`((1-q)v_1,\ld
 
 The last inequality follows from the commuting single-copy SLD information $`1/q+1/(1-q)`$. For the limit, refine a POVM by the Schur sector, which commutes with both the state and derivative. Aggregating outcomes can only lower classical Fisher information. On any sector with fewer than $`d`$ rows, the boundary state has nonzero representation block because the background vector has rank $`d-1`$. By irreducibility, the Haar average of that block is a positive scalar identity on the whole isotypic component. Thus for any nonzero positive effect, the boundary probability as a function of the basis is nonzero somewhere. It is real analytic on the connected unitary group, so it is positive almost everywhere.
 
-For a trace-one effect $`E`$, write $`h`$ for its outcome density with respect to POVM trace measure. Use the commuting product SLD $`L_{n,q}`$. Quantum Cauchy–Schwarz gives
+For a trace-one effect $`E`$, write $`h`$ for its outcome density with respect to POVM trace measure. For the commuting product SLD $`L_{n,q}`$, set $`B_q=q\rho_q^{\otimes n}L_{n,q}^2`$. Quantum Cauchy–Schwarz gives
 
 ```math
-q(\partial_q h)^2/h
-\le \mathrm{Tr}\!\left(E\,q\rho_q^{\otimes n}L_{n,q}^2\right).
+q(\partial_q h)^2/h \le \mathrm{Tr}(E B_q).
 ```
 
 In the product eigenbasis, a string with $`l`$ rare letters has SLD eigenvalue $`l/q-(n-l)/(1-q)`$ and state eigenvalue $`q^l(1-q)^{n-l}`$ times a product of background weights. After multiplication by $`q`$ the operator is uniformly bounded for $`0\lt q\le1/2`$ by a constant depending on $`n`$ alone. For each sequence of effects, extract a convergent subsequence by compactness. Along it the density tends to the almost-everywhere positive boundary value of the limiting effect, since also $`v\to v^*`$. The absolute derivative is bounded by $`n`$ through the product rule. Dominated convergence gives a vanishing Haar average of $`q(\partial_qh)^2/h`$. This subsequence argument proves uniformity over effects, including spectrum-dependent choices. On each finite-dimensional sector the POVM trace measure has total mass equal to the dimension, which transfers the bound to all its outcomes, including continuous records.
@@ -75,7 +74,7 @@ On the full-row sectors, complete the effects in the same operator bound. At zer
 
 ## Converse on a growing block
 
-Suppose there is at least one finite positive rate and every rate is positive. Let $`F=\{i:0\lt a_i<\infty\}`$ and $`A=\sum_{i\in F}a_i`$. Supply the device with the eigenspaces outside the span of those finite-rate rays and the rare ray. For an upper bound one can fix the revealed eigenspaces and average the remaining basis over the corresponding weak unitary group. Enhance the device further by revealing each input's position category through projectors onto the known rays and the weak subspace. The projectors commute with the input state and derivative for this family. A POVM after the flags can reproduce every original distribution by ignoring the flags, since the nonselective projection leaves the input untouched. The worst-basis information is at most the resulting average.
+Suppose there is at least one finite positive rate and every rate is positive. Let $`F=\{i:0\lt a_i\lt\infty\}`$ and $`A=\sum_{i\in F}a_i`$. Supply the device with the eigenspaces outside the span of those finite-rate rays and the rare ray. For an upper bound one can fix the revealed eigenspaces and average the remaining basis over the corresponding weak unitary group. Enhance the device further by revealing each input's position category through projectors onto the known rays and the weak subspace. The projectors commute with the input state and derivative for this family. A POVM after the flags can reproduce every original distribution by ignoring the flags, since the nonselective projection leaves the input untouched. The worst-basis information is at most the resulting average.
 
 Put $`s_0=\sum_{i\in F}\eta_i`$, $`s=s_0+p`$ and $`q=p/s`$. The positions yield information $`k[1/s+1/\lambda_1(p)]`$. Given any flag string, only its $`N`$ weak inputs depend on the unrevealed basis, and their conditional law is the fixed-count experiment with $`v_i=\eta_i/s_0`$. The known pure inputs can be included as ancillas. The count satisfies $`N\sim\mathrm{Bin}(k,s)`$. The classical Fisher chain rule gives
 
