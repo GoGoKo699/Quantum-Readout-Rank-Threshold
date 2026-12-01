@@ -262,6 +262,8 @@ The single educational anchor is **DDG20**, Demkowicz-Dobrzański, Górecki and 
 
 **Source pointers.** DDG20 Sections 2.1 and 2.10–2.11; [worked block width](ANCHOR.md#worked-example-of-the-rank-three-block-width); [growing-width converse](../science/copy-width-crossover.md).
 
+**Extension to rank four.** Compare the one-wait qutrit formula with two independent exponential waits of equal rate a. The waiting-time CDF is the chance of two or more arrivals by time u in a Poisson counting process of rate a. Its leading small-rate probability is a²u²/2. Integrating over the possible suffix duration u from zero to one gives a²/6. In the converse, check why counts above a fixed cutoff can be bounded before sending the cutoff to infinity. See the [fixed-rank argument](../science/multiple-weak-levels.md).
+
 ### M22: Calibrated and adaptive single-copy ceilings
 
 **Central question.** What survives of a calibrated one-copy optimum after classical adaptation?

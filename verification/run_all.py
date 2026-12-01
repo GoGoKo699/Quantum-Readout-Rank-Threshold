@@ -27,6 +27,7 @@ def main() -> None:
         run_check(relative)
     copy_width = json.loads(run_check("verification/verify_copy_width.py"))
     streaming = json.loads(run_check("verification/verify_streaming_readout.py"))
+    multiple_weak = json.loads(run_check("verification/verify_multiple_weak_levels.py"))
     readout = json.loads((ROOT / "experiments/results/readout.json").read_text())
     schur = json.loads((ROOT / "experiments/results/schur.json").read_text())
     haar = json.loads((ROOT / "experiments/results/haar_pair.json").read_text())
@@ -49,6 +50,10 @@ def main() -> None:
         "streaming_exact_transcripts": streaming["exact_transcript_cases"],
         "streaming_full_fisher_cases": streaming["full_fisher_cases"],
         "streaming_crossover_examples": len(streaming["crossover_examples"]),
+        "multiple_weak_status": multiple_weak["status"],
+        "multiple_weak_exact_word_cases": multiple_weak["exact_word_cases"],
+        "multiple_weak_crossover_examples": len(multiple_weak["crossover_examples"]),
+        "multiple_weak_endpoint_examples": multiple_weak["endpoint_examples"],
     }, indent=2))
 
 

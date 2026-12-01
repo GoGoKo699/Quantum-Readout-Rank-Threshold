@@ -79,6 +79,10 @@ For qutrit eigenvalues $`(1-\eta-p,\eta,p)`$ with $`0\lt p\le\eta\le1/16`$, the 
 
 The two-stage SWAP mode alone retains one quarter of the optimal scalar crossover curve in the separated limit. The fixed design measurements protect the other directions. Control and storage are ideal. A [reporting-error calculation](science/streaming-qutrit-readout.md#sensitivity-to-a-specified-reporting-error) quantifies how spurious antisymmetric reports can mask a rare population.
 
+## Several weak levels change the width law
+
+The [fixed-rank crossover](science/multiple-weak-levels.md) treats one rare eigenvalue and several other weak populations. In a block with k inputs, each background population with a finite positive k-scaled rate contributes an exponential waiting time. The optimal Fisher fraction is the expected fraction of the block left after those waits, clipped at zero. With two equal weak rates, the fraction starts quadratically in the rate, as opposed to the linear qutrit case. A full-row Schur outcome reaches the limit, and the converse permits all block POVMs with the full record retained.
+
 ## Read the science
 
 | Question | Authoritative account |
@@ -89,6 +93,7 @@ The two-stage SWAP mode alone retains one quarter of the optimal scalar crossove
 | Why does the converse cover every finite-block POVM? | [Finite-block obstruction](science/finite-block-obstruction.md) |
 | What information survives at fixed block size? | [Exact singular coefficient](science/singular-information.md) |
 | How fast must the coherent block grow? | [Exact rank-three crossover](science/copy-width-crossover.md) |
+| How do several weak levels jointly set the width? | [Fixed-rank crossover](science/multiple-weak-levels.md) |
 | How can a growing block cover the entire qutrit tangent? | [Streaming circuit and full Fisher bound](science/streaming-qutrit-readout.md) |
 | What do block size, calibration and sensitivity mean operationally? | [Resource interpretation](science/interpretation.md) |
 | Which results and primitives are inherited? | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
@@ -109,11 +114,11 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The checks validate tensor derivatives, finite design moments and small-system measurement information, exact Schur coefficients through independent algebraic and permutation formulas, continuous-Haar information through 35-digit Laplace integrals, the three-row outcome probabilities at growing block sizes, and the complete eight-direction Fisher matrix of the streaming readout. The Fisher limits and strict Haar comparison follow from the proofs.
+The checks validate tensor derivatives, finite design moments and small-system measurement information, exact Schur coefficients through independent algebraic and permutation formulas, continuous-Haar information through 35-digit Laplace integrals, the three-row outcome probabilities at growing block sizes, the higher-rank Schur probabilities and Poisson crossover, and the complete eight-direction Fisher matrix of the streaming readout. The Fisher limits and strict Haar comparison follow from the proofs.
 
 ## Scope
 
-These guarantees compare local Fisher information in regular tangents. The scalar theorem gives the exact limiting optimum in its separated regime. The streaming theorem gives a uniform constant for the near-pure full-rank qutrit model. Within-block memory resets at each boundary. Learned cross-block calibration, globally valid finite-sample estimation and imperfect operations need their own analyses.
+These guarantees compare local Fisher information in regular tangents. The scalar theorems give exact limiting optima in their separated regimes. The streaming theorem gives a uniform constant for the near-pure full-rank qutrit model. Within-block memory resets at each boundary. Learned cross-block calibration, globally valid finite-sample estimation and imperfect operations need their own analyses.
 
 ## Purpose and contact
 

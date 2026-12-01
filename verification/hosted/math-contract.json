@@ -169,6 +169,25 @@
       "required_text": [
         "14g(s)"
       ]
+    },
+    {
+      "path": "science/multiple-weak-levels.md",
+      "index": 15,
+      "source_sha256": "4966edec81358ff9becd3504c93e37e48281d61c4655a683804a694ec5ca54d6",
+      "required_text": [
+        "\u2192",
+        "G(",
+        "\u2211"
+      ]
+    },
+    {
+      "path": "science/multiple-weak-levels.md",
+      "index": 24,
+      "source_sha256": "90056e10a56c71ab068b21d65b3ae533e377e21de0d0a546800f3748f1f455c3",
+      "required_text": [
+        "G(a,a)",
+        "O(a3)"
+      ]
     }
   ]
 }

@@ -34,6 +34,8 @@ At finite positive $`a`$, one bit from weak Schur sampling attains the limit. In
 
 The curve is strictly increasing on the positive half-line. For a target fraction $`c\in(0,1)`$, the transition occurs at $`k\eta=g^{-1}(c)`$. For example, $`g^{-1}(1/2)\simeq1.5936`$. Near the endpoints, $`g(a)=a/2+O(a^2)`$ as $`a\downarrow0`$ and $`1-g(a)\sim1/a`$ as $`a\to\infty`$. These statements concern the limiting scalar information fraction. The [streaming construction](streaming-qutrit-readout.md) addresses simultaneous protection of the full rank-three tangent at this width order. Finite-sample risk is a separate statistical question.
 
+The [fixed-rank extension](multiple-weak-levels.md) gives the exact scalar crossover when several weak background populations set the coherent width.
+
 ## 1. Achievability at finite positive width
 
 Use the binary measurement that records whether the Young diagram has three rows. The [fixed-block calculation](singular-information.md#1-from-a-schur-sector-to-a-word-event) derives its probability $`w_k(p)`$ via the Robinson–Schensted–Knuth correspondence. For the independent eigenvalue-label word, three rows are equivalent to containing a strictly decreasing subsequence $`321`$ [OW15](../references/RELATED_WORK.md#ow15). The finite-block identities are

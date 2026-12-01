@@ -18,6 +18,7 @@ The single educational anchor is Demkowicz-Dobrzanski, Gorecki and Guta, Multi-p
 - Arbitrary-outcome finite-block converse, Schur multiplicities and uniform normalized-effect argument: science/finite-block-obstruction.md
 - Exact leading spectral-information coefficient, attaining binary measurement and limit order: science/singular-information.md
 - Growing coherent block width, three-row Schur achievability, dominant-ray upper bound and half-information width: science/copy-width-crossover.md
+- Several weak background levels, sharp fixed-rank scalar crossover, uniform fixed-count converse and Poisson formula: science/multiple-weak-levels.md
 - Full rank-three Fisher matrix, successive antisymmetric SWAP tests and constant active workspace: science/streaming-qutrit-readout.md
 - Calibration, coherent block size, persistent memory and local versus global loss: science/interpretation.md
 - Primary antecedents and matched comparisons: references/RELATED_WORK.md
@@ -25,6 +26,8 @@ The single educational anchor is Demkowicz-Dobrzanski, Gorecki and Guta, Multi-p
 - Executed finite checks, dependencies and boundaries: verification/README.md
 
 Use the source definitions. J is single-copy SLD information, J_2=2J, and all input copies and measurement outcomes are charged. For the rank-three scalar tangent, the fixed-width coefficient takes p to zero with k and eta fixed. The growing-width limit takes eta to zero with p/eta tending to zero and k eta tending to a, giving the optimal fraction 1-(1-exp(-a))/a for 0<a<infinity, extended continuously to the endpoints. Half information has leading block width 1.593624260.../eta. The full-matrix streaming construction is uniform for 0 < p <= eta <= 1/16 and k >= 8/eta. Its two-stage comparison mode alone has limiting scalar fraction g(a)/4. It uses one persistent encoded qutrit within a block and ideal operations. These are local information guarantees.
+
+For fixed rank r, the scalar extension assumes p/min(eta_i) tends to zero. For each finite positive limit a_i of k eta_i it adds one independent exponential wait with rate a_i. The limit is the integral from zero to one of the CDF of the sum of the waits. A zero rate gives a zero fraction. If all rates diverge, the fraction tends to one.
 
 For a connected account, start at README.md and science/README.md, then follow the model, finite-design construction, exact Haar comparison, finite-block converse, singular-coefficient calculation, coherent-width theorem, streaming readout and interpretation. The general statements rely on the written proofs. Run the finite checks in verification/README.md.
 
