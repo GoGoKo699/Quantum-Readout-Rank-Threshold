@@ -28,12 +28,14 @@ def main() -> None:
     copy_width = json.loads(run_check("verification/verify_copy_width.py"))
     streaming = json.loads(run_check("verification/verify_streaming_readout.py"))
     multiple_weak = json.loads(run_check("verification/verify_multiple_weak_levels.py"))
+    sharp_rank_two = json.loads(run_check("verification/verify_sharp_rank_two.py"))
     readout = json.loads((ROOT / "experiments/results/readout.json").read_text())
     schur = json.loads((ROOT / "experiments/results/schur.json").read_text())
     haar = json.loads((ROOT / "experiments/results/haar_pair.json").read_text())
     print(json.dumps({
         "haar_status": haar["status"],
         "haar_integral_cases": len(haar["cases"]),
+        "sharp_rank_two": sharp_rank_two,
         "readout_status": readout["status"],
         "tensor_checks": readout["tensor_checks"],
         "finite_design_moments": readout["finite_design_moments"],

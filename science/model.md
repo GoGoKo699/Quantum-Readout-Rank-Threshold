@@ -70,6 +70,10 @@ for all states and regular tangents in the stated class, where $`c\gt 0`$ does n
 
 The rank-two apparatus depends only on the known Hilbert-space dimension. The rank-three streaming apparatus uses the known qutrit dimension and a fixed block length. The converse allows more: its POVM may be chosen using the exact nominal spectrum. That choice is held fixed when the local statistical derivative is taken. Differentiating the apparatus itself would describe a different experiment.
 
+### Sharp rank-two fraction
+
+For ambient dimension at least three, [tensor-square and Slater-basis readout](sharp-rank-two-readout.md) on the two SWAP branches retains the fraction $`(1+b)/4`$ of the pair Fisher benchmark in the least favorable regular direction, where $`b`$ is the smaller occupied eigenvalue. The uniform optimum is one quarter, even allowing measurements designed for the nominal spectrum in the converse. A finite-outcome construction approaches this constant to arbitrary precision.
+
 ## 3. The rank-two construction
 
 **Theorem 1.** For every finite $`d`$, a fixed finite-outcome measurement on two copies satisfies
@@ -180,7 +184,7 @@ on the full eight-dimensional tangent. The same apparatus works throughout the a
 | Promised family | Minimum fixed coherent block | Uniform local SLD-Fisher fraction |
 |---|---:|---|
 | Pure states, with pure-state tangents | 1 | Positive; projective 3-designs suffice |
-| Rank at most two, with smooth tangents within each rank stratum | 2 | At least $`1/12`$ of pair QFI |
+| Rank two, ambient dimension at least three | 2 | Sharp uniform fraction one quarter of pair QFI |
 | All rank-three qutrit states | No finite block | The worst-case fraction can be arbitrarily small |
 
 One-copy impossibility for rank-two models follows already from the unknown-basis qubit family approaching a pure state, as shown in the [converse account](finite-block-obstruction.md). Thus two is necessary as well as sufficient for the stated universal task. The pure-state 3-design result and exact collective qubit readout are established antecedents [ZC26, ZH18](../references/RELATED_WORK.md).
@@ -189,4 +193,4 @@ The classification concerns unknown moving rank-two supports and arbitrary fixed
 
 ## 8. Reading route
 
-Read [two-copy readout](two-copy-readout.md) for the construction, [finite-block obstruction](finite-block-obstruction.md) for the converse, and [singular information](singular-information.md) for the exact fixed-width coefficient. The [growing-block crossover](copy-width-crossover.md) determines how many copies per block retain a chosen share of the rare-eigenvalue information. The [streaming construction](streaming-qutrit-readout.md) gives a full-tangent lower bound using that width order. The [resource interpretation](interpretation.md) connects these statements to calibration, repeated experiments and other estimation objectives. [Verification](../verification/README.md) gives the executed finite checks and their analytical limits.
+Read [sharp rank-two readout](sharp-rank-two-readout.md) for the optimal constant, [finite Clifford readout](two-copy-readout.md) for the implementation-specific guarantee, [finite-block obstruction](finite-block-obstruction.md) for the converse, and [singular information](singular-information.md) for the exact fixed-width coefficient. The [growing-block crossover](copy-width-crossover.md) determines how many copies per block retain a chosen share of the rare-eigenvalue information. The [streaming construction](streaming-qutrit-readout.md) gives a full-tangent lower bound using that width order. The [resource interpretation](interpretation.md) connects these statements to calibration, repeated experiments and other estimation objectives. [Verification](../verification/README.md) gives the executed finite checks and their analytical limits.

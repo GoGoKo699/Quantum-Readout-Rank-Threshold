@@ -4,6 +4,8 @@ The result concerns a state-independent readout that preserves a constant fracti
 
 The [streaming result](../science/streaming-qutrit-readout.md) also preserves all local Fisher directions on a nearly pure rank-three qutrit when the block is sufficiently long. It combines two-stage parity flags with fixed qutrit designs and uses constant active workspace.
 
+The [sharp rank-two result](../science/sharp-rank-two-readout.md) uses the symmetric tensor-square FI identity of [ZH18](#zh18), Eq. (5), and their symmetric/Slater measurement architecture. The full-rank two-copy trace bound and exact qubit symmetry in their Theorems 3 and 5 concern different tangent sets. Here the rank-two support itself can move. The exact wedge tangent calculation and the uniform weak occupied-to-kernel converse jointly determine the constant across arbitrary ambient dimensions at least three. [Gill–Massar](https://arxiv.org/abs/quant-ph/9902063) is the primary antecedent for the pure-state information budget, obtained here directly on the two wedge quadratures.
+
 ## Matched comparison
 
 | Prior result | State family and objective | Measurement resource and dependence | Relation to the present result |
