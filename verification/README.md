@@ -11,7 +11,7 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The runner executes all six scripts and fails if any check fails. It rewrites the three recorded JSON result files and includes the copy-width, streaming and several-weak-level results in its terminal summary. Floating-point diagnostics can vary slightly between numerical-library implementations. The scripts state the tolerances they use to check the identities and bounds.
+The runner executes seven scripts and fails if any check fails. It rewrites the three recorded JSON result files and includes the sharp rank-two, copy-width, streaming and several-weak-level results in its terminal summary. Floating-point diagnostics can vary slightly between numerical-library implementations. The scripts state the tolerances they use to check the identities and bounds.
 
 Each script can also be run independently:
 
@@ -22,7 +22,12 @@ python3 verification/verify_haar_pair.py
 python3 verification/verify_copy_width.py
 python3 verification/verify_streaming_readout.py
 python3 verification/verify_multiple_weak_levels.py
+python3 verification/verify_sharp_rank_two.py
 ```
+
+## Sharp rank-two readout
+
+[verify_sharp_rank_two.py](verify_sharp_rank_two.py) constructs the raw two-copy density and derivatives for all local coordinates in dimensions three, four and five. It checks the symmetric branch directly with four qutrit mutually unbiased bases, checks the normalized wedge bases and branch probabilities, and compares the complete information matrix with all four fractions in the [sharp result](../science/sharp-rank-two-readout.md). In the antisymmetric check, a pair of settings related by a known quarter phase supplies both horizontal quadratures. This tests the covariance identity at the sampled state. The actual basis-independent apparatus chooses its setting without that state knowledge. The continuum converse and the uniform finite approximation are proved analytically.
 
 ## Two-copy readout
 

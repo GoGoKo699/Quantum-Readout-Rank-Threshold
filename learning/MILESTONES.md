@@ -348,6 +348,8 @@ The single educational anchor is **DDG20**, Demkowicz-Dobrzański, Górecki and 
 
 **Source pointers.** DDG20 Sections 2.10–2.11 for interpretation; [strict Haar separation](../science/haar-pair-readout.md).
 
+**Extension.** Replace the common Haar readout with tensor-square effects in the symmetric branch and random Slater bases in the wedge branch. Derive the relative information for both occupied-to-kernel tangent classes. Then use the two quadratures of the weak rotation to explain why the least uniform pair fraction is one quarter. The [sharp rank-two proof](../science/sharp-rank-two-readout.md) gives the finite approximation and the separation at every positive occupied spectrum.
+
 ### M29: What the operational conclusion permits
 
 **Central question.** How can a growing qutrit block protect all local directions with one retained encoded qutrit?

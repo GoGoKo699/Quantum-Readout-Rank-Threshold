@@ -7,14 +7,23 @@ A source emits identical copies of an unknown state. Each run uses the same appa
 | State family | Fixed coherent block | Uniform information guarantee |
 |---|---:|---|
 | Pure states | One copy suffices | Established projective 3-design result |
-| Rank-two states in any dimension | Two copies are necessary and sufficient | At least $`1/12`$ of the pair QFI |
+| Rank-two states, ambient dimension at least three | Two copies are necessary and sufficient | Sharp uniform fraction of one quarter |
 | Rank-three qutrit states | No fixed finite block suffices | The worst-case fraction can approach zero |
 
 The pure-state baseline is prior work [ZC26](references/RELATED_WORK.md#zc26). Two-copy universal qubit readout is also established [ZH18](references/RELATED_WORK.md#zh18). The rank-two theorem here includes an unknown moving support in an arbitrary ambient dimension and no lower bound on the smaller eigenvalue.
 
 ## Two copies preserve rank-two sensitivity
 
-The apparatus measures SWAP parity and then performs a projective 3-design readout on the full pair register in both branches. It retains the parity bit, random setting and final outcome. For every smooth rank-two model,
+The [sharp rank-two readout](science/sharp-rank-two-readout.md) resolves SWAP parity, reads the symmetric branch with tensor-square design effects, and reads the antisymmetric branch in a random Slater basis. If the smaller occupied eigenvalue is $`b`$, this fixed apparatus retains
+
+```math
+I_{\mathrm{readout}}\succeq\frac{1+b}{4}J_2,
+\qquad J_2=2J.
+```
+
+The constant one quarter is sharp uniformly over rank-two states in any ambient dimension at least three. The converse covers arbitrary two-copy POVMs, including apparatus designed for the nominal spectrum. A finite-outcome readout approaches the same uniform constant to arbitrary precision. The continuous apparatus exceeds the fully counted adaptive single-copy ceiling for every positive occupied spectrum.
+
+A separate [finite Clifford construction](science/two-copy-readout.md) measures a projective 3-design on the full pair register in both branches. It retains the parity bit, random setting and final outcome. For every smooth rank-two model,
 
 ```math
 I_{\mathrm{readout}}\succeq\frac1{12}J_2,
@@ -88,7 +97,8 @@ The [fixed-rank crossover](science/multiple-weak-levels.md) treats one rare eige
 | Question | Authoritative account |
 |---|---|
 | What is the experiment and exact classification? | [Model and claims](science/model.md) |
-| How does the two-copy measurement work? | [Construction and complete proof](science/two-copy-readout.md) |
+| What is the optimal uniform rank-two fraction? | [Sharp pair readout, converse and finite approximation](science/sharp-rank-two-readout.md) |
+| What does the finite Clifford apparatus guarantee? | [Construction and complete proof](science/two-copy-readout.md) |
 | What does exact pair information say near a shrinking occupied eigenvalue? | [Haar pair readout and adaptive single-copy comparison](science/haar-pair-readout.md) |
 | Why does the converse cover every finite-block POVM? | [Finite-block obstruction](science/finite-block-obstruction.md) |
 | What information survives at fixed block size? | [Exact singular coefficient](science/singular-information.md) |
@@ -114,7 +124,7 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The checks validate tensor derivatives, finite design moments and small-system measurement information, exact Schur coefficients through independent algebraic and permutation formulas, continuous-Haar information through 35-digit Laplace integrals, the three-row outcome probabilities at growing block sizes, the higher-rank Schur probabilities and Poisson crossover, and the complete eight-direction Fisher matrix of the streaming readout. The Fisher limits and strict Haar comparison follow from the proofs.
+The checks validate the sharp rank-two branch formulas and full information matrix, tensor derivatives, finite design moments and small-system measurement information, exact Schur coefficients through independent algebraic and permutation formulas, continuous-Haar information through 35-digit Laplace integrals, the three-row outcome probabilities at growing block sizes, the higher-rank Schur probabilities and Poisson crossover, and the complete eight-direction Fisher matrix of the streaming readout. The Fisher limits and strict Haar comparison follow from the proofs.
 
 ## Scope
 

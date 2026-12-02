@@ -4,7 +4,8 @@ The question is whether one apparatus can preserve a constant fraction of every 
 
 | Scientific step | Account |
 |---|---|
-| Establish a uniform rank-two apparatus | [Two-copy parity and finite-design readout](two-copy-readout.md) |
+| Establish the sharp rank-two fraction and a uniformly near-optimal finite apparatus | [Sharp rank-two readout](sharp-rank-two-readout.md) |
+| Reproduce the finite Clifford construction | [Two-copy parity and finite-design readout](two-copy-readout.md) |
 | Compute a concrete apparatus beyond the conservative certificate | [Exact Haar pair readout](haar-pair-readout.md) |
 | Prove failure for every finite block at rank three | [Finite-block obstruction](finite-block-obstruction.md) |
 | Identify and attain the surviving singular information at fixed block size | [Exact coefficient](singular-information.md) |

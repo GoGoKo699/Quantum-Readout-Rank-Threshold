@@ -3,7 +3,7 @@
   "expressions": [
     {
       "path": "README.md",
-      "index": 2,
+      "index": 3,
       "source_sha256": "3fba83a27ca6a89d5ee7537b2bc66fd139ca6f55f80e7a8a00fd67927274dcf2",
       "required_text": [
         "Ireadout",
@@ -14,7 +14,7 @@
     },
     {
       "path": "README.md",
-      "index": 9,
+      "index": 10,
       "source_sha256": "3fd66064484837b2dbf9dca3b9c1d0b1b5aa6657f5c7b609a210c9320dbd4c79",
       "required_text": [
         "diag",
@@ -23,7 +23,7 @@
     },
     {
       "path": "README.md",
-      "index": 13,
+      "index": 14,
       "source_sha256": "dcd652def5e134dbab365d4f29e6dfbb206ab6db617554dc1a406fe6e4548035",
       "required_text": [
         "\u03b2k(\u03b7)",
@@ -33,7 +33,7 @@
     },
     {
       "path": "science/model.md",
-      "index": 26,
+      "index": 28,
       "source_sha256": "92129e7753ac3b468daf63cb8c45a920b92b39b38cdddf74dcd19b7627cf4414",
       "required_text": [
         "112",
@@ -119,7 +119,7 @@
     },
     {
       "path": "README.md",
-      "index": 27,
+      "index": 28,
       "source_sha256": "22415d6cce07181bcb6d97c651123e848c528129f3362c2687b98d9ee1ca106e",
       "required_text": [
         "0<p\u2264\u03b7\u22641/16"
@@ -127,7 +127,7 @@
     },
     {
       "path": "README.md",
-      "index": 28,
+      "index": 29,
       "source_sha256": "2df7f7422da8866ba5ce609fb2fe7bdbd359ddb4753923a57219965805b29f80",
       "required_text": [
         "k\u22658/\u03b7"
@@ -187,6 +187,38 @@
       "required_text": [
         "G(a,a)",
         "O(a3)"
+      ]
+    },
+    {
+      "path": "README.md",
+      "index": 2,
+      "source_sha256": "81740f2378ce5a84260bda450ebf1982012256d163aa076c55aaee85bf8ea0af",
+      "required_text": [
+        "Ireadout",
+        "\u2ab0",
+        "1+b4",
+        "J2=2J"
+      ]
+    },
+    {
+      "path": "science/sharp-rank-two-readout.md",
+      "index": 93,
+      "source_sha256": "51c835a3b131eb81c1852c31b50258d9f909e4c1ca9bfa9bb05b463f5540ccd0",
+      "required_text": [
+        "sup",
+        "inf",
+        "=14",
+        "d\u22653"
+      ]
+    },
+    {
+      "path": "science/sharp-rank-two-readout.md",
+      "index": 100,
+      "source_sha256": "d511c4f48541d1a777b8584d08a4613f4b4494ec0fd3b9d81ce4dabf0c02b0e6",
+      "required_text": [
+        "F\u03b4",
+        "4Re",
+        "+\u03b4"
       ]
     }
   ]

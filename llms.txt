@@ -14,6 +14,7 @@ The single educational anchor is Demkowicz-Dobrzanski, Gorecki and Guta, Multi-p
 
 - Exact experiment, allowed apparatus and rank classification: science/model.md
 - Two-copy SWAP and projective 3-design construction, every tangent component and circuit resources: science/two-copy-readout.md
+- Sharp uniform quarter for rank two in dimension at least three, branch-specific construction, all-spectrum comparison, finite approximation and arbitrary-POVM converse: science/sharp-rank-two-readout.md
 - Exact continuous-Haar pair information for all seven rank-two qutrit tangent directions, strict near-boundary comparison with the adaptive one-copy ceiling, and its implementation limits: science/haar-pair-readout.md
 - Arbitrary-outcome finite-block converse, Schur multiplicities and uniform normalized-effect argument: science/finite-block-obstruction.md
 - Exact leading spectral-information coefficient, attaining binary measurement and limit order: science/singular-information.md

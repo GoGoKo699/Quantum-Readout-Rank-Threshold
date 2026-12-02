@@ -4,6 +4,8 @@ The [finite-design construction](two-copy-readout.md) retains at least $`1/12`$ 
 
 For a rank-two qutrit approaching a pure state, parity followed by Haar readout has a worst-direction fraction strictly greater than $`1/4`$ for all sufficiently small positive second eigenvalues. It approaches $`1/4`$ from above. Every protocol measuring fresh copies separately, with arbitrary classical adaptation and all calibration records counted, has full-model fraction at most $`1/4`$. The comparison concerns local Fisher information. It neither orders finite-sample risks nor determines a universal calibration crossover.
 
+The [sharp rank-two result](sharp-rank-two-readout.md) uses branch-specific tensor-square and Slater-basis readouts. It gives a strict comparison at every occupied spectrum and a matching uniform converse, including in higher ambient dimensions.
+
 The sister repository [Calibrated Quantum Readout](https://github.com/GoGoKo699/Calibrated-Quantum-Readout) owns the calibrated $`1/4`$ optimum and the [paid-calibration account](https://github.com/GoGoKo699/Calibrated-Quantum-Readout/blob/67071bb77deb232a02d48968d7c52adfd817f367/science/paid-calibration.md): complete pilot records, strong and weak eigenvector errors, and the scope of geometric calibration costs. The exact Haar calculation has its authoritative home here. The parity and design primitives, support-information budget and adaptive Fisher chain rule are inherited ingredients; see [related work](../references/RELATED_WORK.md#calibration-and-the-exact-haar-comparison).
 
 ## State, tangent and counted fraction
